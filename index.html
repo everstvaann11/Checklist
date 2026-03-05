@@ -1,0 +1,524 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2113.65">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px 'Helvetica Neue'}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px 'Helvetica Neue'; min-height: 15.0px}
+    span.s1 {font: 13.0px 'Apple Color Emoji'}
+    span.s2 {font: 13.0px Helvetica}
+    span.s3 {font: 13.0px 'Lucida Grande'}
+    span.s4 {font: 13.0px 'Zapf Dingbats'}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="ru"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Микро-трекер · Три дела&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>* {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-sizing: border-box;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(145deg, #f0f4fa 0%, #d9e2ef 100%);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.card {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 520px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(255, 255, 255, 0.7);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>backdrop-filter: blur(12px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-backdrop-filter: blur(12px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 48px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 28px 24px 36px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 30px 50px rgba(0, 10, 30, 0.2),</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>inset 0 2px 4px rgba(255, 255, 255, 0.8);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(255,255,255,0.6);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.2s ease;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>h1 {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 2.2rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>letter-spacing: -0.5px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #1a2639;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding-left: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>h1 span {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #2d3b5a;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 6px 14px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 60px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 400;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>letter-spacing: 0.3px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #334155;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.sub {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #2d4059;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 28px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding-left: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-left: 4px solid #5f7f9e;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 400;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>opacity: 0.9;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* блок ввода */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.add-task {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 32px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.add-task input {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex: 1 1 200px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 18px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 40px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(255,255,255,0.7);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>backdrop-filter: blur(4px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: inset 0 5px 8px rgba(0,0,0,0.05), 0 2px 4px rgba(255,255,255,0.7);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1.1rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>outline: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: 0.15s;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #1e2b3a;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.add-task input:focus {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: inset 0 4px 7px rgba(0,0,0,0.02), 0 0 0 3px rgba(105, 130, 160, 0.3);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.add-task input::placeholder {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #677f98;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 300;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.add-task button {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #33485d;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 0 28px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 60px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1.2rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>letter-spacing: 0.4px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 10px 15px -7px #1f2e3c, 0 0 0 1px rgba(255,255,255,0.3) inset;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.12s;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(255,255,255,0.2);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.add-task button:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #3e5670;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: scale(1.02);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 16px 20px -10px #1f2e3c;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.add-task button:active {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: scale(0.98);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #293c4f;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* список дел */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tasks-header {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 0 10px 12px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 500;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #344e6c;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-bottom: 2px dashed #b3c7db;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.task-list {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>list-style: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0 0 20px 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.task-item {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(255, 255, 255, 0.5);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>backdrop-filter: blur(4px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 100px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 4px 4px 4px 18px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(255,255,255,0.8);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 8px 14px -10px #7f8f9f;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.task-item:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(255, 255, 255, 0.8);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 10px 18px -8px #3f5568;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.task-left {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex: 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 8px 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.task-check {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 28px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 28px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 2px solid #426080;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: inline-flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: 0.1s;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 3px 5px rgba(0,0,0,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-shrink: 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.task-check.completed {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #2d5e3b;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-color: #1f4729;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.task-text {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1.2rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 500;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #1f2e41;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>word-break: break-word;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding-right: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.task-text.line-through {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-decoration: line-through;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #5f728b;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 400;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.delete-btn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(230, 100, 100, 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 46px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 46px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1.6rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 400;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #8f4e4e;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: 0.12s;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>backdrop-filter: blur(2px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(200,120,120,0.3);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>line-height: 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-right: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.delete-btn:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #d65f5f;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-color: #b24949;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: scale(1.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.delete-btn:active {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #a54242;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: scale(0.95);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* статистика */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.stats {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(210, 225, 240, 0.6);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>backdrop-filter: blur(8px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 80px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 16px 22px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 500;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #1e3b4f;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: inset 0 2px 6px white, 0 10px 18px -16px #1f3442;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.progress {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #51718c;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 8px 22px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 60px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1.1rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>letter-spacing: 0.5px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: inset 0 -3px 0 #2f4357;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.reset-btn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(60, 80, 100, 0.25);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(255,255,255,0.8);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 10px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 50px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 500;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #2c4055;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: 0.1s;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>backdrop-filter: blur(4px);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.reset-btn:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #ffffff90;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-color: #667e99;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #0e263b;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.empty-message {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #5a738e;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-style: italic;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 30px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(255,255,255,0.3);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 80px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1.1rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>backdrop-filter: blur(4px);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>footer {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 0.8rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #576f86;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>opacity: 0.8;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1&gt;<span class="s1">🧩</span> три дела &lt;span&gt;микро&lt;/span&gt;&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="sub"&gt;фокус на главном · отмечай выполненное&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Поле ввода + кнопка --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="add-task"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="text" id="taskInput" placeholder="например, зарядка" maxlength="42" autofocus&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="addBtn"&gt;<span class="s1">➕</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- шапка списка --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="tasks-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span&gt;<span class="s1">📋</span> мои задачи&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span id="counter"&gt;0 / 0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Контейнер для списка --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;ul class="task-list" id="taskListContainer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- задачи будут рендериться здесь --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/ul&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Статистика и сброс --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="stats"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="progress" id="progressPercent"&gt;0%&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="reset-btn" id="resetCompletedBtn"&gt;<span class="s1">✔️</span> очистить сделанное&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;footer<span class="s2">&gt;︎︎︎︎</span>клик по задаче — переключить · крестик — удалить&lt;/footer&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>(function() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// ---- основные данные ----</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let tasks = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// грузим из localStorage</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const STORAGE_KEY = 'micro_tasks_app';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const saved = localStorage.getItem(STORAGE_KEY);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (saved) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>tasks = JSON.parse(saved);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// небольшая валидация на всякий случай</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!Array.isArray(tasks)) tasks = [];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>console.warn('Не удалось загрузить сохранения');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>tasks = [];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// ---- DOM элементы ----</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const taskInput = document.getElementById('taskInput');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const addBtn = document.getElementById('addBtn');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const taskListContainer = document.getElementById('taskListContainer');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const counterSpan = document.getElementById('counter');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const progressPercent = document.getElementById('progressPercent');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const resetBtn = document.getElementById('resetCompletedBtn');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// ---- вспомогательные функции ----</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function saveToStorage() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// обновление счётчиков и прогресса</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateStats() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const total = tasks.length;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const completedCount = tasks.filter(t =&gt; t.completed).length;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>counterSpan.innerText = `${completedCount} / ${total}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const percent = total === 0 ? 0 : Math.round((completedCount / total) * 100);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>progressPercent.innerText = percent + '%';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// отрисовка списка (полная перерисовка, но tasks маленькие — ок)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderTasks() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (tasks.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>taskListContainer.innerHTML = `&lt;li class="empty-message"&gt;<span class="s1">✌️</span> Добавь первую задачу&lt;/li&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>updateStats();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let html = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (let i = 0; i &lt; tasks.length; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const task = tasks[i];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const checkedClass = task.completed ? 'completed' : '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const textDecor = task.completed ? 'line-through' : '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Важно: используем data-index для идентификации</p>
+<p class="p1"><span class="Apple-converted-space">                </span>html += `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;li class="task-item" data-index="${i}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="task-left" data-index="${i}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="task-check ${checkedClass}" data-index="${i}"&gt;${task.completed ? '<span class="s3">✓</span>' : ''}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="task-text ${textDecor}" data-index="${i}"&gt;${escapeHtml(task.text) || '—'}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button class="delete-btn" data-index="${i}" aria-label="Удалить"&gt;<span class="s4">✕</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>taskListContainer.innerHTML = html;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateStats();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// простая защита от XSS</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function escapeHtml(unsafe) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!unsafe) return '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return unsafe</p>
+<p class="p1"><span class="Apple-converted-space">                </span>.replace(/&amp;/g, "&amp;amp;")</p>
+<p class="p1"><span class="Apple-converted-space">                </span>.replace(/&lt;/g, "&amp;lt;")</p>
+<p class="p1"><span class="Apple-converted-space">                </span>.replace(/&gt;/g, "&amp;gt;")</p>
+<p class="p1"><span class="Apple-converted-space">                </span>.replace(/"/g, "&amp;quot;")</p>
+<p class="p1"><span class="Apple-converted-space">                </span>.replace(/'/g, "&amp;#039;");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// добавление новой задачи</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function addNewTask() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const text = taskInput.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (text === '') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// легкая встряска для пустого поля</p>
+<p class="p1"><span class="Apple-converted-space">                </span>taskInput.style.transition = '0.1s';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>taskInput.style.transform = 'scale(1.02)';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setTimeout(() =&gt; taskInput.style.transform = '', 120);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// добавляем</p>
+<p class="p1"><span class="Apple-converted-space">            </span>tasks.push({</p>
+<p class="p1"><span class="Apple-converted-space">                </span>text: text,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>completed: false</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>saveToStorage();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderTasks();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>taskInput.value = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>taskInput.focus();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// переключение состояния (complete / incomplete)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function toggleTask(index) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (index &gt;= 0 &amp;&amp; index &lt; tasks.length) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>tasks[index].completed = !tasks[index].completed;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>saveToStorage();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderTasks();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// удаление задачи</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function deleteTask(index) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (index &gt;= 0 &amp;&amp; index &lt; tasks.length) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>tasks.splice(index, 1);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>saveToStorage();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderTasks();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// удалить все выполненные</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function removeCompleted() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>tasks = tasks.filter(t =&gt; !t.completed);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>saveToStorage();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderTasks();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// обработчик кликов на список (делегирование)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function handleListClick(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const target = e.target;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const li = target.closest('.task-item');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!li) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const index = li.dataset.index; // строка</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (index === undefined) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const idx = parseInt(index, 10);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (isNaN(idx) || idx &lt; 0 || idx &gt;= tasks.length) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 1. клик на delete-btn (крестик)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (target.classList.contains('delete-btn') || target.closest('.delete-btn')) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>deleteTask(idx);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 2. клик на область задачи (любой элемент с data-index внутри левой части)<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// но только если это не кнопка удаления (уже обработано)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (target.closest('.task-left') || target.classList.contains('task-item')) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>toggleTask(idx);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// нажатие Enter в поле</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function onInputKeyPress(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (e.key === 'Enter') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>addNewTask();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// ---- установка слушателей ----</p>
+<p class="p1"><span class="Apple-converted-space">        </span>addBtn.addEventListener('click', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>addNewTask();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>taskListContainer.addEventListener('click', handleListClick);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>taskInput.addEventListener('keypress', onInputKeyPress);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>resetBtn.addEventListener('click', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>removeCompleted();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// дополнительно: сброс подсветки при фокусе</p>
+<p class="p1"><span class="Apple-converted-space">        </span>taskInput.addEventListener('animationend', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>taskInput.style.transform = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// ---- инициализация (первый рендер) ----</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderTasks();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>})();</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
